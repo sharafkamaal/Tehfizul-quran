@@ -31,7 +31,7 @@ export default function DepartmentsPage({ params: { locale } }: { params: { loca
           </Reveal>
           <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {rest.map((d, i) => (
-              <Reveal as="li" key={d.id} delay={(i % 3) * 0.08}>
+              <Reveal as="li" key={d.id}>
                 <DepartmentCard department={d} variant="full" />
               </Reveal>
             ))}

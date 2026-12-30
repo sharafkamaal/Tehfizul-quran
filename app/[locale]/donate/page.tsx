@@ -65,7 +65,7 @@ export default function DonatePage({ params: { locale } }: { params: { locale: s
             </Reveal>
             <ul className="grid gap-4 sm:grid-cols-3">
               {highlights.map((h, i) => (
-                <Reveal as="li" key={i} delay={i * 0.08} className="card p-5 text-center">
+                <Reveal as="li" key={i} className="card p-5 text-center">
                   <p className="text-2xl font-bold text-primary-700">{h.value}</p>
                   <p className="mt-1 text-sm text-ink-muted">{h.label}</p>
                 </Reveal>
@@ -91,7 +91,7 @@ export default function DonatePage({ params: { locale } }: { params: { locale: s
           </Reveal>
           <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {site.needs.map((n, i) => (
-              <Reveal as="li" key={n.id} delay={(i % 3) * 0.08}>
+              <Reveal as="li" key={n.id}>
                 <NeedCard need={n} index={i} />
               </Reveal>
             ))}
@@ -105,11 +105,10 @@ export default function DonatePage({ params: { locale } }: { params: { locale: s
         <div className="container relative">
           <SectionTitle eyebrow={t('donate.ways.eyebrow')} title={t('donate.ways.title')} tone="light" />
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {ways.map((w, i) => (
+            {ways.map((w) => (
               <Reveal
                 as="li"
                 key={w.title}
-                delay={(i % 3) * 0.08}
                 className="group rounded-3xl border border-gold/25 bg-deep-900/40 p-6 backdrop-blur transition hover:border-gold/60 hover:bg-deep-900/60"
               >
                 <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold text-deep-900 transition group-hover:scale-105">

@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import clsx from 'clsx';
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, HeartHandshake } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/routing';
@@ -14,15 +13,7 @@ export function Header() {
   const t = useTranslations();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   // Close the mobile menu on navigation and with Escape
   useEffect(() => setOpen(false), [pathname]);
@@ -46,13 +37,10 @@ export function Header() {
 
   return (
     <header
-      className={clsx(
-        'sticky top-0 z-40 border-b transition-all duration-300',
-        scrolled ? 'border-gold/20 bg-cream/90 shadow-card backdrop-blur-md' : 'border-transparent bg-cream',
-      )}
+      className="sticky top-0 z-40 border-b border-gold/20 bg-cream shadow-card"
     >
       <div className="container flex h-16 items-center md:h-20 justify-between gap-4">
-        <Link href="/" className="flex min-w-0 items-center gap-3 rounded-xl" aria-label={t('nav.home')}>
+        <Link href="/" className="flex min-w-0 items-center gap-3 rounded-xl">
           <Image
             src="/images/logo.png"
             alt={t('common.logoAlt')}
@@ -83,10 +71,7 @@ export function Header() {
                 >
                   {t(`nav.${item.key}`)}
                   {isActive(item.href) && (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gold"
-                    />
+                    <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gold" />
                   )}
                 </Link>
               </li>
@@ -114,14 +99,9 @@ export function Header() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
+      {open && (
+          <div
             id="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
             className="overflow-hidden border-t border-gold/20 bg-cream xl:hidden"
           >
             <nav aria-label={t('common.mainNav')} className="container max-h-[calc(100dvh-8rem)] overflow-y-auto py-4">
@@ -148,9 +128,8 @@ export function Header() {
                 </Link>
               </div>
             </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </header>
   );
 }

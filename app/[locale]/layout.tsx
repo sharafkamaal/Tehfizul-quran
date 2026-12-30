@@ -12,7 +12,6 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingActions } from '@/components/layout/FloatingActions';
 import { WelcomeVideo } from '@/components/WelcomeVideo';
-import { MotionProvider } from '@/components/MotionProvider';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -39,6 +38,15 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   const messages = await getMessages();
+  const clientMessages = {
+    common: messages.common,
+    nav: messages.nav,
+    hero: messages.hero,
+    welcome: messages.welcome,
+    gallery: messages.gallery,
+    ulama: messages.ulama,
+    form: messages.form,
+  };
   const t = await getTranslations('common');
   const dir = isRtl(locale) ? 'rtl' : 'ltr';
 
@@ -71,15 +79,13 @@ export default async function LocaleLayout({
         >
           {t('skipToContent')}
         </a>
-        <NextIntlClientProvider messages={messages}>
-          <MotionProvider>
-            <TopTicker />
-            <Header />
-            <main id="main">{children}</main>
-            <Footer />
-            <FloatingActions />
-            <WelcomeVideo />
-          </MotionProvider>
+        <NextIntlClientProvider messages={clientMessages}>
+          <TopTicker />
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+          <FloatingActions />
+          <WelcomeVideo />
         </NextIntlClientProvider>
         <script
           type="application/ld+json"

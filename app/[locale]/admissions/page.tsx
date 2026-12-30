@@ -30,7 +30,7 @@ export default function AdmissionsPage({ params: { locale } }: { params: { local
           <SectionTitle eyebrow={t('admissions.depts.eyebrow')} title={t('admissions.depts.title')} />
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {site.departments.map((d, i) => (
-              <Reveal as="li" key={d.id} delay={(i % 4) * 0.05} className="card flex items-start gap-4 p-5">
+              <Reveal as="li" key={d.id} className="card flex items-start gap-4 p-5">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-deep text-gold-light">
                   <Icon name={d.icon} className="h-5 w-5" />
                 </span>
@@ -89,7 +89,7 @@ export default function AdmissionsPage({ params: { locale } }: { params: { local
           <Reveal className="card p-6 md:p-10">
             <h2 className="text-2xl font-bold text-deep">{t('admissions.form.title')}</h2>
             <p className="mb-8 mt-2 text-ink-muted">{t('admissions.form.subtitle')}</p>
-            <EnquiryForm kind="admission" />
+            <EnquiryForm kind="admission" departments={site.departments} />
           </Reveal>
         </div>
       </section>

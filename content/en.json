@@ -76,6 +76,8 @@
     "hadithTranslation": "“The best of you are those who learn the Quran and teach it.”",
     "hadithSource": "Sahih al-Bukhari",
     "slides": [
+      "An archival gathering of teachers and families at the madrasa",
+      "A scholar addresses students and guests at a madrasa programme",
       "A gathering of scholars and guests on stage at the annual programme",
       "Huffaz and guests seated in the grand hall during the Dastarbandi ceremony",
       "Hundreds of graduating Huffaz in white robes and turbans",
@@ -110,6 +112,7 @@
         "Separate girls’ division – Madrasatut Tayyibaat",
         "Islamic character and Sunnah practised daily"
       ],
+      "cta": "Learn about the madrasa",
       "badge": "Years of serving the Quran"
     },
     "departments": {
@@ -126,6 +129,11 @@
       "eyebrow": "Glimpses",
       "title": "Life at the Madrasa",
       "subtitle": "Classes, gatherings and the joyful moments of Hifz completion."
+    },
+    "location": {
+      "eyebrow": "Come visit us",
+      "title": "Find the madrasa in Tadban",
+      "text": "We welcome families and visitors to connect with our community and learn more about Quranic education."
     }
   },
   "cta": {
@@ -160,6 +168,7 @@
       "founderRole": "Founder",
       "founderName": "Khadim-ul-Quran Hafiz Mohammed Abdul Ghani Sahab (R.A)",
       "headRole": "Principal · Khadim-e-Madrasa",
+      "readMore": "Meet our principal",
       "headName": "Hafiz Mohammed Zakariya"
     },
     "memorial": {
@@ -167,6 +176,7 @@
       "name": "Hafiz Mohammed Abdul Ghani Sahab",
       "honorific": "(Rahimahullah)",
       "title": "Khadim-ul-Quran · Founder",
+      "readMore": "Read the founder’s story",
       "text": "He devoted his entire life to the service of the Quran, illuminating the hearts of countless boys and girls with the Book of Allah. On 17 Muharram 1447 AH (13 July 2025) he departed from this world, leaving behind this great institution as a lasting legacy of knowledge. May Allah fill his grave with light.",
       "hijri": "17 Muharram 1447 AH",
       "gregorian": "13 July 2025",
@@ -422,6 +432,8 @@
     "emailTitle": "E-mail",
     "mapTitle": "Map showing the madrasa in Tadban, Hyderabad",
     "openMap": "Open in Google Maps",
+    "viewMap": "View map",
+    "getDirections": "Get directions",
     "visitTitle": "Visit us",
     "visitText": "You are warmly welcome to visit the madrasa, meet the teachers and see the students."
   },

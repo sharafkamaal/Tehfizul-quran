@@ -31,7 +31,7 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
             <SectionTitle eyebrow={t('about.story.eyebrow')} title={t('about.story.title')} align="start" />
             <div className="space-y-6 text-lg text-ink/90">
               {paragraphs.map((p, i) => (
-                <Reveal key={i} delay={i * 0.05}>
+                <Reveal key={i}>
                   <p className={i === 0 && locale === 'en' ? 'first-letter:text-5xl first-letter:font-bold first-letter:text-gold-dark' : undefined}>{p}</p>
                 </Reveal>
               ))}
@@ -79,7 +79,7 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
             ['/images/gallery/dastarbandi-9.jpg', ''],
             ['/images/gallery/campus-5.jpg', 'col-span-2'],
           ].map(([src, cls], i) => (
-            <Reveal key={src} delay={i * 0.07} className={`relative aspect-[4/3] overflow-hidden rounded-3xl shadow-card ${cls}`}>
+            <Reveal key={src} className={`relative aspect-[4/3] overflow-hidden rounded-3xl shadow-card ${cls}`}>
               <Image src={src} alt="" fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition duration-700 hover:scale-105" />
             </Reveal>
           ))}

@@ -1,17 +1,12 @@
 'use client';
 
-import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Volume2, VolumeX, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-
-export const OPEN_WELCOME_VIDEO = 'open-welcome-video';
+import { OPEN_WELCOME_VIDEO } from '@/lib/events';
 
 /**
- * Welcome video. Opens on every full page load (open / reload) shortly after the page has loaded
- * (so it never delays first paint), and can be reopened from the hero "Watch video" button.
- * The file is only requested while the dialog is open.
+ * Loads the welcome video only after a visitor chooses to watch it.
  */
 export function WelcomeVideo() {
   const t = useTranslations('welcome');
@@ -25,27 +20,13 @@ export function WelcomeVideo() {
     setOpen(false);
   }, []);
 
-  // First visit of the session: open after the page is fully loaded and the browser is idle
   useEffect(() => {
-    let timer: number | undefined;
-    const schedule = () => {
-      // Don't push a large video on visitors who asked to save data
-      const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-      if (conn?.saveData) return;
-      timer = window.setTimeout(() => setOpen(true), 1200);
-    };
-    if (document.readyState === 'complete') schedule();
-    else window.addEventListener('load', schedule, { once: true });
     const reopen = () => {
       setMuted(false);
       setOpen(true);
     };
     window.addEventListener(OPEN_WELCOME_VIDEO, reopen);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener('load', schedule);
-      window.removeEventListener(OPEN_WELCOME_VIDEO, reopen);
-    };
+    return () => window.removeEventListener(OPEN_WELCOME_VIDEO, reopen);
   }, []);
 
   useEffect(() => {
@@ -69,30 +50,19 @@ export function WelcomeVideo() {
     setMuted(v.muted);
   };
 
-  return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
+  return open ? (
+        <div
           role="dialog"
           aria-modal="true"
           aria-label={t('title')}
           className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.35 }}
           onClick={close}
         >
-          <motion.div
+          <div
             className="relative w-full max-w-4xl overflow-hidden rounded-3xl bg-black shadow-2xl ring-1 ring-gold/40"
-            initial={{ scale: 0.92, y: 24 }}
-            animate={{ scale: 1, y: 0 }}
-            exit={{ scale: 0.95, y: 12 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative aspect-video w-full bg-deep-900">
-              <Image src="/video/welcome-poster-v2.jpg" alt="" fill sizes="(min-width: 896px) 56rem, 100vw" className="object-cover" priority />
               <video
                 ref={video}
                 className="absolute inset-0 h-full w-full object-contain"
@@ -127,7 +97,7 @@ export function WelcomeVideo() {
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-          </motion.div>
+          </div>
 
           <button
             type="button"
@@ -136,8 +106,6 @@ export function WelcomeVideo() {
           >
             {t('skip')}
           </button>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
+        </div>
+  ) : null;
 }

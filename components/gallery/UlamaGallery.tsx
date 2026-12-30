@@ -29,7 +29,7 @@ export function UlamaGallery({ photos, variant, limit }: Props) {
       {variant === 'album' ? (
         <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3">
           {items.map((img, i) => (
-            <Reveal as="li" key={img.src} delay={(i % 3) * 0.06} className="mb-4 break-inside-avoid">
+            <Reveal as="li" key={img.src} className="mb-4 break-inside-avoid">
               <button
                 type="button"
                 onClick={() => setOpen(i)}

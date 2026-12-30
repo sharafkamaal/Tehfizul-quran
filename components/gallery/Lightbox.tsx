@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import { useEffect, useRef } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { isRtl } from '@/i18n/routing';
@@ -22,9 +21,6 @@ export function Lightbox({ images, index, onClose, onChange }: Props) {
   const open = index !== null;
   const total = images.length;
 
-  const prev = () => index !== null && onChange((index - 1 + total) % total);
-  const next = () => index !== null && onChange((index + 1) % total);
-
   useEffect(() => {
     if (!open) return;
     lastFocus.current = document.activeElement as HTMLElement;
@@ -37,12 +33,12 @@ export function Lightbox({ images, index, onClose, onChange }: Props) {
   }, [open]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || index === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
       // Arrow keys follow the reading direction
-      if (e.key === 'ArrowRight') (rtl ? prev : next)();
-      if (e.key === 'ArrowLeft') (rtl ? next : prev)();
+      if (e.key === 'ArrowRight') onChange((index + (rtl ? -1 : 1) + total) % total);
+      if (e.key === 'ArrowLeft') onChange((index + (rtl ? 1 : -1) + total) % total);
       if (e.key === 'Tab') {
         // Keep focus inside the dialog
         const nodes = document.querySelectorAll<HTMLElement>('#lightbox button');
@@ -60,24 +56,19 @@ export function Lightbox({ images, index, onClose, onChange }: Props) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  });
+  }, [index, onClose, onChange, open, rtl, total]);
 
   const img = index !== null ? images[index] : null;
   const PrevIcon = rtl ? ChevronRight : ChevronLeft;
   const NextIcon = rtl ? ChevronLeft : ChevronRight;
 
-  return (
-    <AnimatePresence>
-      {img && (
-        <motion.div
+  return img ? (
+        <div
           id="lightbox"
           role="dialog"
           aria-modal="true"
           aria-label={img.alt}
           className="fixed inset-0 z-50 flex items-center justify-center bg-deep-900/95 p-4 backdrop-blur-sm"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
           onClick={(e) => e.target === e.currentTarget && onClose()}
         >
           <button ref={closeRef} type="button" onClick={onClose} aria-label={t('close')} className="hero-ctrl absolute end-4 top-4 !h-11 !w-11">
@@ -85,16 +76,13 @@ export function Lightbox({ images, index, onClose, onChange }: Props) {
           </button>
 
           {total > 1 && (
-            <button type="button" onClick={prev} aria-label={t('prev')} className="hero-ctrl absolute start-2 top-1/2 !h-11 !w-11 -translate-y-1/2 md:start-6">
+            <button type="button" onClick={() => index !== null && onChange((index - 1 + total) % total)} aria-label={t('prev')} className="hero-ctrl absolute start-2 top-1/2 !h-11 !w-11 -translate-y-1/2 md:start-6">
               <PrevIcon className="h-5 w-5" aria-hidden="true" />
             </button>
           )}
 
-          <motion.figure
+          <figure
             key={img.src}
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.25 }}
             className="flex max-h-full flex-col items-center"
           >
             <Image
@@ -108,15 +96,13 @@ export function Lightbox({ images, index, onClose, onChange }: Props) {
             <figcaption className="mt-4 text-center text-sm text-cream/85">
               {img.alt} · <span>{t('counter', { current: (index ?? 0) + 1, total })}</span>
             </figcaption>
-          </motion.figure>
+          </figure>
 
           {total > 1 && (
-            <button type="button" onClick={next} aria-label={t('next')} className="hero-ctrl absolute end-2 top-1/2 !h-11 !w-11 -translate-y-1/2 md:end-6">
+            <button type="button" onClick={() => index !== null && onChange((index + 1) % total)} aria-label={t('next')} className="hero-ctrl absolute end-2 top-1/2 !h-11 !w-11 -translate-y-1/2 md:end-6">
               <NextIcon className="h-5 w-5" aria-hidden="true" />
             </button>
           )}
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
+        </div>
+  ) : null;
 }

@@ -3,15 +3,15 @@
 import Image from 'next/image';
 import clsx from 'clsx';
 import { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Expand, EyeOff } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { galleryCategories, site, type GalleryCategory, type GalleryImage } from '@/lib/site';
+import { galleryCategories, type GalleryCategory, type GalleryImage } from '@/lib/site';
 import { Lightbox } from './Lightbox';
 
 type Filter = 'all' | GalleryCategory;
 
 interface Props {
+  images: GalleryImage[];
   showFilters?: boolean;
   limit?: number;
 }
@@ -20,7 +20,7 @@ interface Props {
  * Masonry photo grid with category filters and a lightbox.
  * Images are listed in content/site.json → gallery.
  */
-export function Gallery({ showFilters = true, limit }: Props) {
+export function Gallery({ images, showFilters = true, limit }: Props) {
   const t = useTranslations('gallery');
   const [filter, setFilter] = useState<Filter>('all');
   const [open, setOpen] = useState<number | null>(null);
@@ -28,11 +28,11 @@ export function Gallery({ showFilters = true, limit }: Props) {
   // Give each image a stable, human-friendly alt text: "Classes – photo 2"
   const withAlt = useMemo(() => {
     const counters: Record<string, number> = {};
-    return site.gallery.map((img) => {
+    return images.map((img) => {
       counters[img.category] = (counters[img.category] ?? 0) + 1;
       return { ...img, alt: t('imageAlt', { category: t(`filters.${img.category}`), n: counters[img.category] }) };
     });
-  }, [t]);
+  }, [images, t]);
 
   const items: (GalleryImage & { alt: string })[] = useMemo(() => {
     const list = filter === 'all' ? withAlt : withAlt.filter((i) => i.category === filter);
@@ -71,13 +71,8 @@ export function Gallery({ showFilters = true, limit }: Props) {
         </p>
       )}
 
-      <AnimatePresence mode="wait">
-        <motion.ul
+      <ul
           key={filter}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
           className="columns-1 gap-4 sm:columns-2 lg:columns-3"
         >
           {items.map((img, i) => (
@@ -105,8 +100,7 @@ export function Gallery({ showFilters = true, limit }: Props) {
               </button>
             </li>
           ))}
-        </motion.ul>
-      </AnimatePresence>
+      </ul>
 
       <Lightbox
         images={items}

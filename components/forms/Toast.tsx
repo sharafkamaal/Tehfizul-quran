@@ -2,7 +2,6 @@
 
 import clsx from 'clsx';
 import { useEffect } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, AlertCircle, X } from 'lucide-react';
 
 export interface ToastState {
@@ -19,12 +18,8 @@ export function Toast({ toast, onClose, closeLabel }: { toast: ToastState | null
 
   return (
     <div aria-live="polite" role="status" className="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center px-4 md:bottom-8">
-      <AnimatePresence>
         {toast && (
-          <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12 }}
+          <div
             className={clsx(
               'pointer-events-auto flex max-w-md items-start gap-3 rounded-2xl border px-5 py-4 shadow-soft',
               toast.type === 'success' ? 'border-primary/30 bg-white text-deep' : 'border-red-300 bg-red-50 text-red-900',
@@ -39,9 +34,8 @@ export function Toast({ toast, onClose, closeLabel }: { toast: ToastState | null
             <button type="button" onClick={onClose} aria-label={closeLabel} className="ms-2 rounded-full p-1 hover:bg-black/5">
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </div>
   );
 }

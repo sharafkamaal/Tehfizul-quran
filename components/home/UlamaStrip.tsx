@@ -15,7 +15,7 @@ export function UlamaStrip() {
         const p = site.ulama[idx];
         if (!p) return null;
         return (
-          <Reveal as="li" key={p.src} delay={i * 0.07} className="w-[78%] shrink-0 snap-center sm:w-auto">
+          <Reveal as="li" key={p.src} className="w-[78%] shrink-0 snap-center sm:w-auto">
             <Link href="/ulama" className="group relative block aspect-[4/5] overflow-hidden rounded-[1.75rem] shadow-card">
               <Image
                 src={p.src}

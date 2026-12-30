@@ -41,18 +41,18 @@ export function DonateCTA() {
                     {site.bank.accountName}
                   </dd>
                 </div>
-                <div className="flex flex-wrap items-end justify-between gap-3">
-                  <div>
-                    <dt className="text-xs text-cream/70">{t('donate.bank.accountNumber')}</dt>
-                    <dd className="font-latin mt-1 text-2xl font-bold tracking-wider text-gold-light" dir="ltr">
+                <div className="grid gap-2 sm:grid-cols-[1fr_auto] sm:items-end">
+                  <dt className="text-xs text-cream/70">{t('donate.bank.accountNumber')}</dt>
+                  <dd className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2">
+                    <span className="font-latin mt-1 text-2xl font-bold tracking-wider text-gold-light" dir="ltr">
                       {site.bank.accountNumber}
-                    </dd>
-                  </div>
-                  <CopyButton
-                    value={site.bank.accountNumber}
-                    label={t('donate.bank.accountNumber')}
-                    className="!border-gold/60 !text-cream hover:!bg-gold/20"
-                  />
+                    </span>
+                    <CopyButton
+                      value={site.bank.accountNumber}
+                      label={t('donate.bank.accountNumber')}
+                      className="!border-gold/60 !text-cream hover:!bg-gold/20"
+                    />
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-xs text-cream/70">{t('donate.bank.bank')}</dt>

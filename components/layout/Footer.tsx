@@ -128,7 +128,14 @@ export function Footer() {
         </div>
 
         <div className="md:col-span-2 lg:col-span-3">
-          <MapEmbed title={t('footer.mapTitle')} className="h-56 lg:h-full" />
+          <MapEmbed
+            title={t('footer.mapTitle')}
+            embedUrl={site.map.embedUrl}
+            directionsUrl={site.map.directionsUrl}
+            viewLabel={t('contact.viewMap')}
+            directionsLabel={t('contact.getDirections')}
+            className="h-56 lg:h-full"
+          />
         </div>
       </div>
 

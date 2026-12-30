@@ -91,14 +91,21 @@ export default function ContactPage({ params: { locale } }: { params: { locale: 
           <Reveal className="card p-6 md:p-10">
             <h2 className="text-2xl font-bold text-deep">{t('contact.formTitle')}</h2>
             <p className="mb-8 mt-2 text-ink-muted">{t('contact.visitText')}</p>
-            <EnquiryForm kind="contact" />
+            <EnquiryForm kind="contact" departments={site.departments} />
           </Reveal>
         </div>
       </section>
 
       <section className="pb-20 md:pb-28">
         <div className="container">
-          <MapEmbed title={t('contact.mapTitle')} className="h-[420px]" />
+          <MapEmbed
+            title={t('contact.mapTitle')}
+            embedUrl={site.map.embedUrl}
+            directionsUrl={site.map.directionsUrl}
+            viewLabel={t('contact.viewMap')}
+            directionsLabel={t('contact.getDirections')}
+            className="h-[420px]"
+          />
         </div>
       </section>
     </>

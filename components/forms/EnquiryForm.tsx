@@ -5,7 +5,7 @@ import { useCallback, useId, useState, type FormEvent } from 'react';
 import { Loader2, Send } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { admissionSchema, contactSchema } from '@/lib/validation';
-import { site } from '@/lib/site';
+import type { Department } from '@/lib/site';
 import type { Locale } from '@/i18n/routing';
 import { Toast, type ToastState } from './Toast';
 
@@ -37,7 +37,7 @@ const fields: Record<Kind, FieldDef[]> = {
 };
 
 /** Contact form and admission enquiry form – both post to /api/contact. */
-export function EnquiryForm({ kind }: { kind: Kind }) {
+export function EnquiryForm({ kind, departments }: { kind: Kind; departments: Department[] }) {
   const t = useTranslations();
   const locale = useLocale() as Locale;
   const formId = useId();
@@ -125,7 +125,7 @@ export function EnquiryForm({ kind }: { kind: Kind }) {
                   <option value="" disabled>
                     {t('form.selectDepartment')}
                   </option>
-                  {site.departments.map((d) => (
+                  {departments.map((d) => (
                     <option key={d.id} value={d.names.en}>
                       {d.names[locale]}
                     </option>

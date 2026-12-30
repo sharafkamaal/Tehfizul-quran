@@ -3,12 +3,12 @@ import { Link } from '@/i18n/routing';
 import { site } from '@/lib/site';
 import { Star8 } from '../ui/Ornament';
 
-const order = ['en', 'ur', 'ar'] as const;
+const order = ['en', 'ur', 'ar', 'en', 'ur', 'ar'] as const;
 
 /** Scrolling "Donate Now" ribbon, always showing all three languages. */
 export function TopTicker() {
   const t = useTranslations('common');
-  const items = [...order, ...order, ...order];
+  const items = order;
   const Track = ({ hidden }: { hidden?: boolean }) => (
     <div className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {items.map((l, i) => (

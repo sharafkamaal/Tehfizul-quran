@@ -6,12 +6,12 @@ import { Link } from '@/i18n/routing';
 import { Reveal } from '../Reveal';
 
 const tiles = [
-  { src: '/images/gallery/dastarbandi-16.jpg', category: 'dastarbandi', cls: 'col-span-2 row-span-2' },
-  { src: '/images/gallery/classes-2.jpg', category: 'classes', cls: '' },
-  { src: '/images/gallery/events-1.jpg', category: 'events', cls: '' },
+  { src: '/images/archive-ceremony.jpg', category: 'events', cls: 'col-span-2 row-span-2' },
+  { src: '/images/archive-recitation.jpg', category: 'events', cls: '' },
+  { src: '/images/archive-gathering.jpg', category: 'events', cls: '' },
   { src: '/images/gallery/dastarbandi-9.jpg', category: 'dastarbandi', cls: 'row-span-2' },
   { src: '/images/gallery/campus-5.jpg', category: 'campus', cls: 'col-span-2' },
-  { src: '/images/gallery/events-22.jpg', category: 'events', cls: 'col-span-2 md:col-span-1' },
+  { src: '/images/archive-lesson.jpg', category: 'events', cls: 'col-span-2 md:col-span-1' },
 ] as const;
 
 /** Bento-style photo mosaic linking to the full gallery. */
@@ -20,7 +20,7 @@ export function PhotoMosaic() {
   return (
     <ul className="grid auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[11rem] md:grid-cols-4 md:gap-4 lg:auto-rows-[13rem]">
       {tiles.map((tile, i) => (
-        <Reveal as="li" key={tile.src} delay={i * 0.06} className={clsx('relative overflow-hidden rounded-3xl shadow-card', tile.cls)}>
+        <Reveal as="li" key={tile.src} className={clsx('relative overflow-hidden rounded-3xl shadow-card', tile.cls)}>
           <Link href="/gallery" className="group absolute inset-0 block">
             <Image
               src={tile.src}

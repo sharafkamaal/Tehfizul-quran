@@ -28,8 +28,9 @@
   "email": "info@example.org",
   "_emailTodo": "TODO: replace info@example.org with the madrasa's real e-mail address.",
   "map": {
-    "embedUrl": "https://maps.google.com/maps?q=Tadban%2C%20Hyderabad%2C%20Telangana%20500064&z=15&output=embed",
-    "linkUrl": "https://www.google.com/maps/search/?api=1&query=Masjid+Umar+Farooq+Tadban+Hyderabad+500064"
+    "embedUrl": "https://maps.google.com/maps?q=17.346180%2C78.451752&z=17&output=embed",
+    "linkUrl": "https://www.google.com/maps/search/?api=1&query=17.346180%2C78.451752",
+    "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=17.346180%2C78.451752"
   },
   "social": {
     "_todo": "TODO: add real profile URLs. Empty values render as disabled 'coming soon' icons.",
@@ -174,6 +175,12 @@
   ],
   "heroImages": [
     {
+      "src": "/images/archive-gathering.jpg"
+    },
+    {
+      "src": "/images/archive-ceremony.jpg"
+    },
+    {
       "src": "/images/hero/hero-1.jpg"
     },
     {
@@ -190,6 +197,30 @@
     }
   ],
   "gallery": [
+    {
+      "src": "/images/archive-gathering.jpg",
+      "category": "events",
+      "width": 3000,
+      "height": 2085
+    },
+    {
+      "src": "/images/archive-lesson.jpg",
+      "category": "events",
+      "width": 3000,
+      "height": 1986
+    },
+    {
+      "src": "/images/archive-recitation.jpg",
+      "category": "events",
+      "width": 3000,
+      "height": 2023
+    },
+    {
+      "src": "/images/archive-ceremony.jpg",
+      "category": "events",
+      "width": 3000,
+      "height": 2148
+    },
     {
       "src": "/images/gallery/classes-1.jpg",
       "category": "classes",

@@ -12,7 +12,7 @@ export function PageHero({ title, subtitle, image }: { title: string; subtitle?:
     <section className="relative isolate overflow-hidden bg-deep text-cream">
       {image ? (
         <>
-          <div className="absolute inset-0 -z-20 animate-[hero-zoom_20s_ease-out_forwards]">
+          <div className="absolute inset-0 -z-20">
             <Image src={image} alt="" fill priority sizes="100vw" quality={75} className="object-cover" />
           </div>
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/55 to-black/80" aria-hidden="true" />

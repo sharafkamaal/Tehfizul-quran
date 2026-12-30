@@ -4,20 +4,19 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { Play, Clapperboard } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { site } from '@/lib/site';
 
 /**
  * "Lite" YouTube embeds: only a thumbnail is loaded until the visitor clicks play,
  * which keeps the page fast. Add video IDs in content/site.json → videos.
  */
-export function VideoGrid() {
+export function VideoGrid({ videos }: { videos: string[] }) {
   const t = useTranslations('gallery.videos');
   const titles = t.raw('titles') as string[];
   const [playing, setPlaying] = useState<string | null>(null);
 
   return (
     <ul className="grid gap-6 md:grid-cols-3">
-      {site.videos.map((id, i) => {
+      {videos.map((id, i) => {
         const title = titles[i] ?? '';
         return (
           <li key={`${id}-${i}`} className="card overflow-hidden">
